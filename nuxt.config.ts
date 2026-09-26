@@ -72,6 +72,7 @@ export default defineNuxtConfig({
   },
   sitemap: {
     zeroRuntime: true,
+    xsl: false,
   },
   vite: {
     optimizeDeps: {

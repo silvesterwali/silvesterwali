@@ -18,6 +18,10 @@ useSeoMeta({
         <About />
       </section>
 
+      <SectionTitle title="Company">
+        <Team />
+      </SectionTitle>
+
       <!-- offer -->
       <SectionTitle title="What I Offer" sub-title="Services I provide to my clients">
         <Offer />

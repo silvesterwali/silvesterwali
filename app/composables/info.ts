@@ -97,3 +97,22 @@ export function useOffers() {
   ]);
   return { items };
 }
+
+export function useCompany() {
+  const items = [
+    {
+      title: "Co Founder Ndongu",
+      description: "Literacy Social Network and Digital Publication Platform",
+      url: "https://ndongu.com",
+    },
+    {
+      title: "Core Team Bit And  Stack (Web Developer)",
+      description:
+        "Offering custom web development services tailored to client needs on a freelance basis.",
+      url: "https://bitandstack.my.id",
+    },
+  ];
+  return {
+    items,
+  };
+}
