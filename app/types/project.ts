@@ -5,4 +5,5 @@ export interface ProjectShowcase {
   projectUrl: string;
   technologies: string[];
   scope?: string[];
+  sponsor: boolean;
 }

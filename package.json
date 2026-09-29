@@ -9,10 +9,10 @@
     "postinstall": "nuxt prepare",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "typecheck": "nuxt typecheck",
-    "test": "pnpm run lint && pnpm run fmt:check && pnpm run typecheck",
+    "test": "pnpm run lint && pnpm run format:check && pnpm run typecheck",
     "clean": " rm -rf .nuxt .output  node_modules"
   },
   "dependencies": {

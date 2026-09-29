@@ -4,6 +4,7 @@
       v-for="item in items"
       :key="item.title"
       :to="item.projectUrl"
+      :rel="item.sponsor ? 'sponsored dofollow' : 'noopener noreferrer nofollow'"
       variant="outline"
       spotlight
       spotlight-color="primary"

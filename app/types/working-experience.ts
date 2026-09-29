@@ -8,4 +8,5 @@ export interface WorkingExperience {
   responsibilities: string[];
   stack?: string[];
   scope?: string[];
+  sponsor: false;
 }

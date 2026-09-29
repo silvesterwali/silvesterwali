@@ -18,6 +18,7 @@ export function useWorkingExperience() {
       ],
       stack: ["PHP", "JQuery", "Bootstrap", "MySQL"],
       scope: ["Web Application Development", "Maintenance", "Fullstack Development"],
+      sponsor: false,
     },
     {
       companyName: "Bali Culinary Pastry School",
@@ -48,6 +49,7 @@ export function useWorkingExperience() {
         "Performance Optimization",
         "Fullstack Development",
       ],
+      sponsor: false,
     },
     {
       companyName: "s.p Digital Agency",
@@ -65,6 +67,7 @@ export function useWorkingExperience() {
       ],
       stack: ["Nuxt.js", "Vue.js", "Tailwind CSS", "JavaScript", "HTML5", "CSS3"],
       scope: ["Frontend Development", "Responsive Design", "Performance Optimization"],
+      sponsor: false,
     },
     {
       companyName: "Luxbali Travel Agency",
@@ -93,6 +96,7 @@ export function useWorkingExperience() {
         "Ubuntu Server",
       ],
       scope: ["Web Design", "Frontend Development", "Freelance Project", "Fullstack Development"],
+      sponsor: false,
     },
     {
       companyName: "PT Jangkar Technology Indonesia",
@@ -126,6 +130,7 @@ export function useWorkingExperience() {
         "Fullstack Development",
         "Team Collaboration",
       ],
+      sponsor: false,
     },
     {
       companyName: "KClubGroup",
@@ -162,6 +167,7 @@ export function useWorkingExperience() {
         "Performance Optimization",
         "Team Collaboration",
       ],
+      sponsor: false,
     },
   ]);
   return { items };

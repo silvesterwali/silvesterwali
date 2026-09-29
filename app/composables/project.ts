@@ -10,6 +10,7 @@ export function useProjects() {
       projectUrl: "https://www.sardineseminyak.com",
       technologies: ["Nuxt.js", "Tailwind CSS", "Drizzle ORM", "s3"],
       scope: ["Fullstack Development"],
+      sponsor: false,
     },
     {
       title: "Le Bleu By K Club",
@@ -19,6 +20,7 @@ export function useProjects() {
       projectUrl: "https://lebleubykclub.com",
       technologies: ["Nuxt.js", "Tailwind CSS", "Drizzle ORM", "s3"],
       scope: ["Fullstack Development"],
+      sponsor: false,
     },
 
     {
@@ -28,6 +30,7 @@ export function useProjects() {
       projectUrl: "https://travelchingu.com",
       technologies: ["Nuxt.js", "Tailwind CSS", "SQLite", "Nitro", "Drizzle ORM"],
       scope: ["Fullstack Development"],
+      sponsor: true,
     },
     {
       title: "Sopan Sumba Website",
@@ -37,6 +40,7 @@ export function useProjects() {
       projectUrl: "https://sopan-sumba.or.id",
       technologies: ["Nuxt.js", "Tailwind CSS", "Nitro", "SQLite", "Drizzle ORM"],
       scope: ["Fullstack Development"],
+      sponsor: false,
     },
     {
       title: "E-commerce Website",
@@ -46,6 +50,7 @@ export function useProjects() {
       projectUrl: "https://baiko.id",
       technologies: ["Next.js", "Shadcn UI", "Tailwind CSS", "Laravel", "MySQL", "REST API"],
       scope: ["Fullstack Development"],
+      sponsor: true,
     },
     {
       title: "Luxbali Travel Agent Website",
@@ -55,6 +60,7 @@ export function useProjects() {
       projectUrl: "https://luxbali.net",
       technologies: ["Nuxt.js", "Tailwind CSS", "Nitro", "Laravel", "PostgreSQL"],
       scope: ["Fullstack Development"],
+      sponsor: true,
     },
     {
       title: "Dashboard Education Courses UI Design",
@@ -63,6 +69,7 @@ export function useProjects() {
       projectUrl: "https://education-courses-ui-design.vercel.app",
       technologies: ["Nuxt.js", "Bootstrap", "JavaScript", "HTML5", "CSS3"],
       scope: ["Frontend Development"],
+      sponsor: false,
     },
     {
       title: "Saas Landing Pages",
@@ -72,6 +79,7 @@ export function useProjects() {
       projectUrl: "https://saas-landing-page-seven.vercel.app",
       technologies: ["Nuxt.js", "Tailwind CSS", "JavaScript", "HTML5", "CSS3"],
       scope: ["Frontend Development"],
+      sponsor: false,
     },
   ]);
 
