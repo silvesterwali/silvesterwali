@@ -1,15 +1,16 @@
 export function useHero() {
   const title = ref("Silvester Wali");
-  const subtitle = ref("Full Stack Web Developer");
+  const subtitle = ref("Full-Stack Developer · Available worldwide");
   const description = ref(
-    "Full Stack Developer with 7+ years of experience building scalable web applications. Proficient in JavaScript, TypeScript, Vue.js, Nuxt.js, React, Next.js, PHP, and Laravel. Passionate about clean code, responsive design, and delivering high-quality solutions.",
+    "Full-stack developer with 7+ years building production web apps in TypeScript and PHP. I work in Nuxt, Vue, and React/Next.js on the front end, and Laravel, Node.js, PostgreSQL, MySQL, and MongoDB on the back end.",
   );
-  return { title, subtitle, description };
+  const availability = ref("Open to full-time and contract roles");
+  return { title, subtitle, description, availability };
 }
 
 export function useAbout() {
   const bio = ref(
-    "Self-taught Full Stack Developer with 7+ years of hands-on experience building scalable, production-ready web applications. Specialized in modern JavaScript frameworks including Vue.js, Nuxt.js, React, and Next.js for frontend development, and PHP with Laravel for robust backend solutions. Strong expertise in RESTful API design, database management (MySQL, MongoDB, PostgreSQL), and responsive UI/UX implementation with Tailwind CSS. Proven track record of collaborating with cross-functional teams to deliver high-quality software on time.",
+    "I'm a full-stack developer with 7+ years of experience building production web applications for hospitality, education, and retail clients, working remotely with teams anywhere. I work mainly in TypeScript (Nuxt, Vue, React/Next.js) and PHP/Laravel, with PostgreSQL, MySQL, and MongoDB on the data side. Selected work includes a Laravel/PostgreSQL booking platform for Luxbali Travel and a Nuxt-based school management system used by 30+ staff — projects where the brief was less about a website and more about replacing manual, error-prone workflows. I'm the developer teams call when they need one person to own a feature from schema to deployment, and to flag a bad idea before it becomes rework.",
   );
   return { bio };
 }
@@ -33,30 +34,47 @@ export function useSkillGroups() {
     {
       label: "Languages & Frameworks",
       items: [
-        "JavaScript (ES6+)",
+        "JavaScript (ES2020+)",
         "TypeScript",
-        "Vue.js",
-        "Nuxt.js",
-        "React.js",
+        "Vue",
+        "Nuxt",
+        "React",
         "Next.js",
         "Node.js",
-        "Express.js",
+        "Express",
         "PHP",
         "Laravel",
-        "Golang",
+        "Go",
       ],
     },
     {
       label: "Frontend",
-      items: ["HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Responsive Design"],
+      items: [
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Bootstrap",
+        "Nuxt UI",
+        "Responsive Design",
+        "Core Web Vitals",
+      ],
     },
     {
-      label: "Backend & Database",
-      items: ["REST API", "GraphQL", "MySQL", "PostgreSQL", "MongoDB"],
+      label: "Backend & Data",
+      items: ["REST API", "GraphQL", "PostgreSQL", "MySQL", "MongoDB", "Drizzle ORM"],
     },
     {
       label: "Tools & DevOps",
-      items: ["Git", "Docker", "Linux", "Nginx", "AWS S3", "AWS CloudFront", "Agile/Scrum"],
+      items: [
+        "Git",
+        "Docker",
+        "Linux",
+        "Nginx",
+        "Amazon S3",
+        "Amazon CloudFront",
+        "Cloudflare",
+        "Agile/Scrum",
+      ],
     },
   ]);
   return { groups };
@@ -71,28 +89,42 @@ export function useSkills() {
 interface ServiceOffer {
   title: string;
   description: string;
+  outcome: string;
+  icon: string;
 }
 
 export function useOffers() {
   const items = ref<ServiceOffer[]>([
     {
       title: "Frontend Development",
-      description: "Building responsive and user-friendly web interfaces using Vue.js and Nuxt.js.",
+      icon: "i-lucide-layout-template",
+      description:
+        "Accessible, fast interfaces in Nuxt, Vue, and React/Next.js, built on a reusable component system instead of one-off pages.",
+      outcome:
+        "You get Core Web Vitals in the green and a UI your team can extend without a rewrite.",
     },
     {
       title: "Backend Development",
+      icon: "i-lucide-server",
       description:
-        "Creating robust backend solutions with PHP and Laravel to power web applications.",
+        "APIs, data models, and admin tools in Laravel or Node.js, backed by PostgreSQL, MySQL, or MongoDB.",
+      outcome:
+        "You get documented endpoints, migrations, and a codebase another developer can pick up.",
     },
     {
       title: "Full-Stack Development",
+      icon: "i-lucide-layers",
       description:
-        "Delivering end-to-end web applications by combining frontend and backend expertise.",
+        "One developer from database schema to deployed UI, so front end and back end ship on the same schedule.",
+      outcome:
+        "You get fewer handoff gaps, one point of accountability, and a single deploy pipeline.",
     },
     {
       title: "Freelance Web Development",
+      icon: "i-lucide-rocket",
       description:
-        "Offering custom web development services tailored to client needs on a freelance basis.",
+        "Fixed-scope projects for small teams and agencies: scoping, build, launch, and a handover you can actually use.",
+      outcome: "You get a clear scope, weekly demos, and a launch date you can plan around.",
     },
   ]);
   return { items };
@@ -101,14 +133,15 @@ export function useOffers() {
 export function useCompany() {
   const items = [
     {
-      title: "Co Founder Ndongu",
-      description: "Literacy Social Network and Digital Publication Platform",
+      title: "Ndongu",
+      role: "Co-founder",
+      description: "Literacy social network and digital publishing platform.",
       url: "https://ndongu.com",
     },
     {
-      title: "Core Team Bit And  Stack (Web Developer)",
-      description:
-        "Offering custom web development services tailored to client needs on a freelance basis.",
+      title: "Bit & Stack",
+      role: "Core team · Web developer",
+      description: "Freelance web development team building client sites and internal tools.",
       url: "https://bitandstack.my.id",
     },
   ];

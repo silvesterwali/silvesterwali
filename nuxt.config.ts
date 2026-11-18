@@ -18,16 +18,13 @@ export default defineNuxtConfig({
     url: "https://silvesterwali.my.id",
     name: "Silvester Wali",
     description:
-      "Full Stack Web Developer with 7+ years experience. Specializing in Vue.js, Nuxt.js, React, PHP, and Laravel located in Bali, Jimbaran",
+      "Full-stack developer with 7+ years building production apps in TypeScript (Nuxt, Vue, React/Next.js) and PHP/Laravel. Open to remote, hybrid, or relocation.",
     defaultLocale: "en",
   },
 
   ogImage: {
-    enabled: true,
-    defaults: {
-      width: 1200,
-      height: 630,
-    },
+    // Static /og/og-image.jpg is used instead of runtime OG generation.
+    enabled: false,
   },
 
   robots: {
@@ -35,25 +32,31 @@ export default defineNuxtConfig({
     blockNonSeoBots: true,
   },
 
+  aiReady: {
+    // Lighthouse's robots.txt parser flags Content-Signal as unknown.
+    contentSignal: false,
+  },
+
+  // Static portfolio: no need for cross-deploy asset retention.
+  skewProtection: false,
+
   seo: {
     redirectToCanonicalSiteUrl: true,
   },
 
-  schemaOrg: {
-    identity: {
-      type: "Person",
-      name: "Silvester Wali",
-      url: "https://silvesterwali.my.id",
-      image: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJaAf8GYdFKgouc9408sICOtlX5jf1NBTzLarQ",
-      sameAs: [
-        "https://www.linkedin.com/in/silvester-wali-a54414177",
-        "https://github.com/silvesterwali",
-      ],
-    },
-  },
-
   routeRules: {
     "/": { prerender: true },
+    "/print-resume": { prerender: true },
+    "/_nuxt/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },
+    "/hero/**": { headers: { "cache-control": "public, max-age=2592000, immutable" } },
+    "/projects/**": { headers: { "cache-control": "public, max-age=2592000, immutable" } },
+    "/companies/**": { headers: { "cache-control": "public, max-age=2592000, immutable" } },
+    "/certificates/**": { headers: { "cache-control": "public, max-age=2592000, immutable" } },
+    "/og/**": { headers: { "cache-control": "public, max-age=2592000, immutable" } },
+  },
+
+  nitro: {
+    compressPublicAssets: true,
   },
 
   compatibilityDate: "2025-01-15",
@@ -66,13 +69,13 @@ export default defineNuxtConfig({
     id: "GTM-WRNZ8CZM",
   },
   image: {
-    domains: ["*", "https://dsil7wenhp.ufs.sh"],
     format: ["webp"],
     provider: "none",
   },
   sitemap: {
     zeroRuntime: true,
     xsl: false,
+    exclude: ["/print-resume"],
   },
   vite: {
     optimizeDeps: {

@@ -1,11 +1,19 @@
 <script setup lang="ts">
+const title = "Full-Stack Developer — TypeScript & PHP";
+const description =
+  "Full-stack developer with 7+ years building production apps in TypeScript (Nuxt, Vue, React/Next.js) and PHP/Laravel. Open to remote, hybrid, or relocation.";
+
 useSeoMeta({
-  title: "Full Stack Web Developer Bali - Silvester Wali",
-  description:
-    "Full Stack Web Developer with 6+ years of experience crafting efficient, scalable, and custom web applications. Specializing in Vue.js, Nuxt.js, React, PHP, and Laravel. Based in Jimbaran, Bali serving clients across Indonesia including Bali, Jakarta, Surabaya, and Nusa Dua.",
-  ogTitle: "Full Stack Web Developer Bali,Indondia - Silvester Wali",
-  ogDescription:
-    "Full Stack Web Developer with 6+ years of experience crafting efficient, scalable, and custom web applications. Specializing in Vue.js, Nuxt.js, React, PHP, and Laravel. Based in Jimbaran, Bali serving clients across Indonesia including Bali, Jakarta, Surabaya, and Nusa Dua.",
+  title,
+  description,
+  ogTitle: "Silvester Wali — Full-Stack Developer",
+  ogDescription: description,
+  ogImage: "https://silvesterwali.my.id/og/og-image.jpg",
+  ogImageAlt: "Silvester Wali — full-stack developer",
+  twitterTitle: "Silvester Wali — Full-Stack Developer",
+  twitterDescription: description,
+  twitterImage: "https://silvesterwali.my.id/og/og-image.jpg",
+  robots: "index, follow, max-image-preview:large",
 });
 </script>
 
@@ -14,34 +22,54 @@ useSeoMeta({
     <article class="space-y-12" itemscope itemtype="https://schema.org/WebPage">
       <Hero />
 
-      <section>
-        <About />
-      </section>
+      <About />
 
-      <SectionTitle title="Company">
-        <Team />
-      </SectionTitle>
-
-      <!-- offer -->
-      <SectionTitle title="What I Offer" sub-title="Services I provide to my clients">
-        <Offer />
-      </SectionTitle>
-
-      <!-- Experience -->
-      <SectionTitle title="Working Experiences" sub-title="List of working experience">
-        <WorkingExperience />
-      </SectionTitle>
-
-      <!-- Projects -->
-
-      <SectionTitle title="Projects" sub-title="A few personal and demo projects">
+      <SectionTitle
+        id="projects"
+        eyebrow="Selected work"
+        title="Projects"
+        sub-title="Six production systems across hospitality, education, retail, and nonprofits — with the problem, the build, and the outcome."
+      >
         <Projects />
       </SectionTitle>
 
-      <!-- Certificates -->
-      <SectionTitle title="Certificates" sub-title="Selected certifications and training">
+      <SectionTitle
+        id="experience"
+        eyebrow="Track record"
+        title="Experience"
+        sub-title="Full-time, contract, and freelance roles. Employment labels make the overlaps explicit."
+      >
+        <WorkingExperience />
+      </SectionTitle>
+
+      <SectionTitle
+        id="services"
+        eyebrow="How I can help"
+        title="Services"
+        sub-title="Four ways I work with teams and clients, and what each engagement should leave you with."
+      >
+        <Offer />
+      </SectionTitle>
+
+      <SectionTitle
+        id="ventures"
+        eyebrow="Beyond client work"
+        title="Ventures & community"
+        sub-title="Products and teams I build with."
+      >
+        <Team />
+      </SectionTitle>
+
+      <SectionTitle
+        id="certificates"
+        eyebrow="Verified learning"
+        title="Certificates"
+        sub-title="Selected certifications and training."
+      >
         <Certificates />
       </SectionTitle>
+
+      <ContactCTA />
     </article>
   </UContainer>
 </template>

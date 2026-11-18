@@ -2,58 +2,84 @@
   <UPageGrid>
     <UPageCard
       v-for="item in items"
-      :key="item.companyName"
+      :key="`${item.companyName}-${item.startDate}`"
       :to="item.companyWebsite"
-      :rel="item.sponsor ? 'sponsored dofollow' : 'noopener noreferrer nofollow'"
+      rel="noopener noreferrer"
       variant="outline"
       spotlight
       spotlight-color="primary"
       target="_blank"
-      :title="item.position"
     >
+      <template #title>
+        <h3 class="text-lg font-semibold">{{ item.position }}</h3>
+      </template>
+
       <template #header>
-        <UUser
-          :src="item.companyLogoUrl"
-          :name="item.companyName"
-          :description="[item.startDate, item.endDate ?? 'Present'].join(' - ')"
-          size="lg"
-          :avatar="{
-            src: item.companyLogoUrl,
-            icon: 'i-lucide-image',
-          }"
-        />
+        <div class="flex flex-col gap-3">
+          <UUser
+            :src="item.companyLogoUrl"
+            :name="item.companyName"
+            :description="formatDateRange(item.startDate, item.endDate)"
+            size="lg"
+            :avatar="{
+              src: item.companyLogoUrl,
+              icon: 'i-lucide-image',
+              alt: `${item.companyName} logo`,
+            }"
+          />
+          <div class="flex flex-wrap items-center gap-2">
+            <UBadge
+              :label="item.employmentType"
+              :color="employmentColor(item.employmentType)"
+              variant="subtle"
+              size="sm"
+            />
+            <span v-if="item.endDate === null" class="text-xs text-muted">Current role</span>
+          </div>
+        </div>
       </template>
 
       <template #description>
         <div class="flex flex-col gap-4">
-          <ul class="list-disc list-inside">
-            <li v-for="responsibility in item.responsibilities" :key="responsibility">
-              {{ responsibility }}
+          <ul class="space-y-2">
+            <li
+              v-for="achievement in item.achievements"
+              :key="achievement"
+              class="flex gap-2 text-sm"
+            >
+              <UIcon name="i-lucide-check" class="mt-0.5 size-4 shrink-0 text-primary" />
+              <span>{{ achievement }}</span>
             </li>
           </ul>
+
           <USeparator />
 
-          <div>Tech Stack</div>
-          <div class="flex flex-wrap">
-            <UBadge
-              v-for="stack in item.stack"
-              :key="stack"
-              :label="stack"
-              class="mr-2 mb-2"
-              variant="outline"
-            />
+          <div>
+            <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+              Tech stack
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <UBadge
+                v-for="stack in item.stack"
+                :key="stack"
+                :label="stack"
+                variant="outline"
+                size="sm"
+              />
+            </div>
           </div>
-          <USeparator />
 
-          <div>Scope</div>
-          <div class="flex flex-wrap">
-            <UBadge
-              v-for="scope in item.scope"
-              :key="scope"
-              :label="scope"
-              class="mr-2 mb-2"
-              variant="outline"
-            />
+          <div>
+            <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Scope</div>
+            <div class="flex flex-wrap gap-1.5">
+              <UBadge
+                v-for="scope in item.scope"
+                :key="scope"
+                :label="scope"
+                variant="soft"
+                size="sm"
+              />
+            </div>
           </div>
         </div>
       </template>
@@ -62,7 +88,18 @@
 </template>
 
 <script setup lang="ts">
-const { items } = useWorkingExperience();
-</script>
+import type { EmploymentType } from "@/types/working-experience";
 
-<style scoped></style>
+const { items } = useWorkingExperience();
+
+const employmentColors = {
+  "Full-time": "neutral",
+  Contract: "warning",
+  Freelance: "primary",
+  "Part-time": "info",
+} as const;
+
+function employmentColor(type: EmploymentType) {
+  return employmentColors[type];
+}
+</script>

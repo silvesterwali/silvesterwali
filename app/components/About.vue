@@ -1,54 +1,86 @@
 <template>
-  <div>
-    <UPageSection title="About Me" :description="bio" :links="features" />
-
-    <UMarquee
-      pause-on-hover
-      :overlay="false"
-      :ui="{ root: '[--gap:--spacing(4)]', content: 'w-auto py-1' }"
+  <div id="about" class="scroll-mt-24">
+    <UPageSection
+      title="About me"
+      :description="bio"
+      :links="links"
+      :ui="{ description: 'mx-auto max-w-3xl text-center text-base text-muted leading-relaxed' }"
     >
-      <UPageCard
-        v-for="skill in skills"
-        :key="skill"
-        spotlight
-        spotlight-color="primary"
-        :title="skill"
-      />
-    </UMarquee>
+      <template #body>
+        <dl class="grid gap-4 sm:grid-cols-3">
+          <div
+            v-for="stat in stats"
+            :key="stat.label"
+            class="rounded-xl border border-default bg-elevated/40 p-5"
+          >
+            <dt class="sr-only">{{ stat.label }}</dt>
+            <dd>
+              <span class="block text-3xl font-bold text-highlighted">{{ stat.value }}</span>
+              <span class="mt-1 block text-sm text-muted">{{ stat.label }}</span>
+            </dd>
+          </div>
+        </dl>
+      </template>
+    </UPageSection>
+
+    <div class="mt-8">
+      <h3 class="sr-only">Core skills and tools</h3>
+      <UMarquee
+        pause-on-hover
+        :overlay="false"
+        :ui="{ root: '[--gap:--spacing(4)]', content: 'w-auto py-1' }"
+      >
+        <UPageCard
+          v-for="skill in skills"
+          :key="skill"
+          spotlight
+          spotlight-color="primary"
+          :title="skill"
+        />
+      </UMarquee>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 const { bio } = useAbout();
-const { linkedin, github, phone, email } = useContact();
+const { linkedin, github, email } = useContact();
 const { skills } = useSkills();
 
-const features = [
+const stats = [
+  { value: "7+", label: "years shipping production software" },
+  { value: "3", label: "industries: hospitality, education, retail" },
+  { value: "2", label: "core stacks: TypeScript & PHP" },
+];
+
+const links = computed(() => [
+  {
+    label: "Email me",
+    to: `mailto:${email.value}?subject=${encodeURIComponent("Full-stack role — let's talk")}`,
+    icon: "i-lucide-mail",
+    color: "primary" as const,
+  },
   {
     label: "LinkedIn",
-    trailingIcon: "i-lucide-linkedin",
     to: linkedin.value,
-    ariaLabelledby: "LinkedIn Profile",
+    icon: "i-simple-icons-linkedin",
+    variant: "outline" as const,
+    target: "_blank",
+    rel: "noopener noreferrer",
   },
   {
     label: "GitHub",
-    trailingIcon: "i-lucide-github",
     to: github.value,
-    ariaLabelledby: "GitHub Profile",
+    icon: "i-simple-icons-github",
+    variant: "outline" as const,
+    target: "_blank",
+    rel: "noopener noreferrer",
   },
   {
-    label: "Phone",
-    trailingIcon: "i-lucide-phone",
-    to: `tel:${phone.value}`,
-    ariaLabelledby: "Phone Number",
+    label: "Résumé",
+    to: "/print-resume",
+    icon: "i-lucide-file-text",
+    variant: "ghost" as const,
   },
-  {
-    label: "Email",
-    trailingIcon: "i-lucide-mail",
-    to: `mailto:${email.value}`,
-    ariaLabelledby: "Email Address",
-  },
-];
+]);
 </script>
-
-<style scoped></style>

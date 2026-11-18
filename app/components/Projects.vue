@@ -1,59 +1,15 @@
 <template>
-  <UPageGrid>
-    <UPageCard
-      v-for="item in items"
-      :key="item.title"
-      :to="item.projectUrl"
-      :rel="item.sponsor ? 'sponsored dofollow' : 'noopener noreferrer nofollow'"
-      variant="outline"
-      spotlight
-      spotlight-color="primary"
-      target="_blank"
-      :title="item.title"
-      reverse
-    >
-      <template #description>
-        <div class="flex flex-col gap-4">
-          <NuxtImg
-            :src="item.imageUrl"
-            :alt="item.title"
-            class="w-full h-48 object-cover rounded"
-          />
-          <div>
-            {{ item.description }}
-          </div>
-          <USeparator />
+  <div class="grid gap-6 md:grid-cols-2">
+    <ProjectCard v-for="item in items" :key="item.title" :item="item" />
+  </div>
 
-          <div>Tech Stack</div>
-          <div class="flex flex-wrap">
-            <UBadge
-              v-for="stack in item.technologies"
-              :key="stack"
-              :label="stack"
-              class="mr-2 mb-2"
-              variant="outline"
-            />
-          </div>
-          <USeparator />
-
-          <div>Scope</div>
-          <div class="flex flex-wrap">
-            <UBadge
-              v-for="scope in item.scope"
-              :key="scope"
-              :label="scope"
-              class="mr-2 mb-2"
-              variant="outline"
-            />
-          </div>
-        </div>
-      </template>
-    </UPageCard>
-  </UPageGrid>
+  <p class="mt-6 text-sm text-muted">
+    Some client systems are under NDA. The cards marked
+    <span class="font-medium text-highlighted">Internal / NDA</span> include redacted previews — ask
+    for a walkthrough and I will share the parts I am allowed to show.
+  </p>
 </template>
 
 <script setup lang="ts">
 const { items } = useProjects();
 </script>
-
-<style scoped></style>

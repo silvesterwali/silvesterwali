@@ -1,9 +1,19 @@
+export type ProjectStatus = "Live" | "Internal / NDA" | "Open source";
+
 export interface ProjectShowcase {
   title: string;
-  description: string;
+  tagline: string;
+  problem: string;
+  solution: string;
+  outcome: string;
   imageUrl: string;
-  projectUrl: string;
+  imageAlt: string;
+  projectUrl?: string;
+  codeUrl?: string;
+  status: ProjectStatus;
+  year?: string;
+  role: string;
   technologies: string[];
   scope?: string[];
-  sponsor: boolean;
+  note?: string;
 }

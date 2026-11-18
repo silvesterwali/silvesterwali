@@ -1,10 +1,13 @@
 <template>
-  <section class="flex flex-col gap-8">
-    <div class="flex flex-col space-y-0.5">
-      <h3 class="font-semibold text-xl lg:text-2xl">
+  <section :id="id" class="flex scroll-mt-24 flex-col gap-8">
+    <div class="max-w-2xl">
+      <p v-if="eyebrow" class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+        {{ eyebrow }}
+      </p>
+      <h2 class="mt-1 text-xl font-semibold text-highlighted lg:text-2xl">
         {{ title }}
-      </h3>
-      <p v-if="subTitle" class="text-muted text-sm">
+      </h2>
+      <p v-if="subTitle" class="mt-1 text-sm text-muted">
         {{ subTitle }}
       </p>
     </div>
@@ -14,9 +17,9 @@
 
 <script setup lang="ts">
 defineProps<{
+  id?: string;
   title: string;
   subTitle?: string;
+  eyebrow?: string;
 }>();
 </script>
-
-<style scoped></style>

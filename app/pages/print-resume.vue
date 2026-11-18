@@ -6,15 +6,17 @@
     <header class="border-b-2 border-gray-900 pb-3 mb-3">
       <div class="flex gap-4 items-start">
         <img
-          src="https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJZkEcoXWLxoeDYVtBpwWXE1MTnKyd37mbzJjR"
+          src="/hero/silvester-wali.webp"
           alt="Silvester Wali"
+          width="1200"
+          height="1063"
           class="w-20 h-[100px] object-cover flex-shrink-0"
         />
         <div class="flex-1">
           <h1 class="text-xl font-bold m-0 text-gray-900">{{ title }}</h1>
           <p class="text-sm font-semibold m-0 mb-1 text-gray-800">{{ subtitle }}</p>
           <ul class="list-none m-0 p-0 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-800">
-            <li>Denpasar, Bali, Indonesia</li>
+            <li>Indonesia · Remote / relocation</li>
             <li>{{ email }}</li>
             <li>{{ phone }}</li>
             <li>linkedin.com/in/silvester-wali-a54414177</li>
@@ -58,18 +60,20 @@
         >
           <div class="flex justify-between items-start">
             <div>
-              <h3 class="text-xs font-bold m-0 text-gray-900">{{ exp.position }}</h3>
+              <h3 class="text-xs font-bold m-0 text-gray-900">
+                {{ exp.position }}
+                <span class="font-normal text-gray-600">· {{ exp.employmentType }}</span>
+              </h3>
               <p class="text-[11px] m-0 text-gray-700">{{ exp.companyName }}</p>
               <p class="text-[9px] m-0 text-gray-500">{{ exp.companyWebsite }}</p>
             </div>
             <p class="text-[11px] m-0 whitespace-nowrap text-gray-700">
-              {{ formatDate(exp.startDate) }} -
-              {{ exp.endDate ? formatDate(exp.endDate) : "Present" }}
+              {{ formatDateRange(exp.startDate, exp.endDate) }}
             </p>
           </div>
           <ul class="my-1 pl-4 text-[11px] list-disc text-gray-800">
-            <li v-for="(resp, idx) in exp.responsibilities" :key="idx" class="mb-0.5">
-              {{ resp }}
+            <li v-for="(achievement, idx) in exp.achievements" :key="idx" class="mb-0.5">
+              {{ achievement }}
             </li>
           </ul>
           <p v-if="exp.stack && exp.stack.length" class="text-[10px] m-0 text-gray-700">
@@ -87,7 +91,7 @@
       <div class="flex flex-col gap-1">
         <div v-for="cert in certificates" :key="cert.title" class="text-[11px] text-gray-800">
           <span class="font-bold text-gray-900">{{ cert.title }}</span> — {{ cert.issuer }},
-          {{ cert.issueDate }}
+          {{ formatMonthYear(cert.issueDate) }}
         </div>
       </div>
     </section>
@@ -100,7 +104,7 @@ definePageMeta({
 });
 
 useHead({
-  title: " ",
+  title: "Résumé — Full-Stack Developer",
   meta: [{ name: "robots", content: "noindex, nofollow" }],
 });
 
@@ -116,8 +120,7 @@ const sortedExperience = computed(() =>
   ),
 );
 
-const isFreelance = (exp: { scope?: string[] }) =>
-  exp.scope?.includes("Freelance Project") ?? false;
+const isFreelance = (exp: { employmentType: string }) => exp.employmentType === "Freelance";
 
 const experienceSections = computed(() =>
   [
@@ -131,11 +134,6 @@ const experienceSections = computed(() =>
     },
   ].filter((section) => section.items.length > 0),
 );
-
-function formatDate(dateStr: string): string {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
-}
 </script>
 
 <style>

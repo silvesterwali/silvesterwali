@@ -3,83 +3,111 @@ import type { ProjectShowcase } from "@/types/project";
 export function useProjects() {
   const items = ref<ProjectShowcase[]>([
     {
-      title: "Sardine Seminyak",
-      description:
-        "A restaurant website for Sardine Seminyak, built with Nuxt.js and Tailwind CSS.",
-      imageUrl: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJIryYKzRhFDJmXfWv0LauE8OZi7MYAxroeHV2",
-      projectUrl: "https://www.sardineseminyak.com",
-      technologies: ["Nuxt.js", "Tailwind CSS", "Drizzle ORM", "s3"],
-      scope: ["Fullstack Development"],
-      sponsor: false,
-    },
-    {
-      title: "Le Bleu By K Club",
-      description:
-        "A luxury restaurant website for Le Bleu By K Club, built with Nuxt.js and Tailwind CSS.",
-      imageUrl: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJuycu7MvdTODuW91obUCRctKfQIMYeN65rFSs",
-      projectUrl: "https://lebleubykclub.com",
-      technologies: ["Nuxt.js", "Tailwind CSS", "Drizzle ORM", "s3"],
-      scope: ["Fullstack Development"],
-      sponsor: false,
-    },
-
-    {
-      title: "Travel Chingu Website",
-      description: "A travel agency website built with Nuxt.js, Tailwind CSS",
-      imageUrl: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJHDRDNJrpFjcyVRSOoY50ak9TegKiv3Ah1CdZ",
-      projectUrl: "https://travelchingu.com",
-      technologies: ["Nuxt.js", "Tailwind CSS", "SQLite", "Nitro", "Drizzle ORM"],
-      scope: ["Fullstack Development"],
-      sponsor: true,
-    },
-    {
-      title: "Sopan Sumba Website",
-      description:
-        "An organization website built for Sopan Sumba using Nuxt.js, Tailwind CSS, and Nitro.",
-      imageUrl: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJhpknlsUuD9UmogCB25M4HpjQ7OFEcfxyYRei",
-      projectUrl: "https://sopan-sumba.or.id",
-      technologies: ["Nuxt.js", "Tailwind CSS", "Nitro", "SQLite", "Drizzle ORM"],
-      scope: ["Fullstack Development"],
-      sponsor: false,
-    },
-    {
-      title: "E-commerce Website",
-      description:
-        "A full-featured e-commerce website built with Next.js, Tailwind CSS, and Laravel for backend services.",
-      imageUrl: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJcB00HeAW1h7zfNylHSkd4porxPTcsna0CE5m",
-      projectUrl: "https://baiko.id",
-      technologies: ["Next.js", "Shadcn UI", "Tailwind CSS", "Laravel", "MySQL", "REST API"],
-      scope: ["Fullstack Development"],
-      sponsor: true,
-    },
-    {
-      title: "Luxbali Travel Agent Website",
-      description:
-        "A travel agent website for Luxbali, built with Nuxt.js, Tailwind CSS, and Nitro.",
-      imageUrl: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJ0X1FCw5O0TzVPbZi1U4epwqgAIlNW5dXG6DS",
+      title: "Luxbali Travel",
+      tagline: "Booking platform for a travel operator",
+      problem:
+        "Luxbali needed one place to present holiday packages and take reservations online instead of handling every enquiry by hand.",
+      solution:
+        "Built the Nuxt front end and integrated a Laravel/PostgreSQL back end for package content, bookings, and payment.",
+      outcome:
+        "Online booking and payment flow live at luxbali.net, replacing manual enquiry handling.",
+      imageUrl: "/projects/luxbali.webp",
+      imageAlt: "Luxbali Travel homepage with destination tiles for Bali and Raja Ampat",
       projectUrl: "https://luxbali.net",
-      technologies: ["Nuxt.js", "Tailwind CSS", "Nitro", "Laravel", "PostgreSQL"],
-      scope: ["Fullstack Development"],
-      sponsor: true,
+      status: "Live",
+      year: "2025",
+      role: "Design & full-stack development",
+      technologies: ["Nuxt", "Tailwind CSS", "Laravel", "PostgreSQL", "Nitro"],
+      scope: ["Full-stack", "Booking flow", "Payment integration"],
     },
     {
-      title: "Dashboard Education Courses UI Design",
-      description: "A learning-dashboard UI built with Nuxt & BootstrapVue.",
-      imageUrl: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJuF0ibIvdTODuW91obUCRctKfQIMYeN65rFSs",
-      projectUrl: "https://education-courses-ui-design.vercel.app",
-      technologies: ["Nuxt.js", "Bootstrap", "JavaScript", "HTML5", "CSS3"],
-      scope: ["Frontend Development"],
-      sponsor: false,
+      title: "School Management System",
+      tagline: "Custom operations system for Bali Culinary Pastry School",
+      problem:
+        "The school needed one system to manage day-to-day operations instead of scattered tools.",
+      solution:
+        "Built a Nuxt admin system that consolidated day-to-day school operations into one interface for staff.",
+      outcome: "Used by 30+ staff; saved 10+ admin hours per week.",
+      imageUrl: "/projects/school-management-nda.svg",
+      imageAlt: "Redacted preview of the Bali Culinary Pastry School management system interface",
+      status: "Internal / NDA",
+      year: "2021–2022",
+      role: "Full-stack development (contract)",
+      technologies: ["Nuxt", "Tailwind CSS", "Express", "MongoDB", "GraphQL"],
+      scope: ["Admin system", "School operations", "Responsive UI"],
+      note: "Screenshots and a walkthrough are available on request.",
     },
     {
-      title: "Saas Landing Pages",
-      description:
-        "SaaS landing pages focused on conversion performance. Built with Nuxt & Tailwind CSS.",
-      imageUrl: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJqaUsx8Yyb0PY9GE81jMfD26mNehlkqn73Tyc",
-      projectUrl: "https://saas-landing-page-seven.vercel.app",
-      technologies: ["Nuxt.js", "Tailwind CSS", "JavaScript", "HTML5", "CSS3"],
-      scope: ["Frontend Development"],
-      sponsor: false,
+      title: "Internal Operations Apps",
+      tagline: "PHP tools for a cement distribution company",
+      problem: "PT Saka Agung Abadi needed custom internal tools for daily operations.",
+      solution:
+        "Built and maintained PHP, jQuery, and Bootstrap applications on MySQL, then optimised the slowest screens for daily use.",
+      outcome: "Used by 200+ staff for 2.5 years.",
+      imageUrl: "/projects/saka-agung-nda.svg",
+      imageAlt: "Redacted preview of PT Saka Agung Abadi internal web applications",
+      status: "Internal / NDA",
+      year: "2019–2022",
+      role: "Web application developer (full-time)",
+      technologies: ["PHP", "jQuery", "Bootstrap", "MySQL"],
+      scope: ["Internal tools", "Maintenance", "Performance"],
+      note: "Screenshots and a walkthrough are available on request.",
+    },
+    {
+      title: "Baiko",
+      tagline: "Online grocery storefront with a Laravel API",
+      problem: "Baiko needed a storefront for repeat grocery shopping and a Laravel API behind it.",
+      solution:
+        "Built the storefront in Next.js with Shadcn UI and Tailwind CSS, backed by a Laravel REST API and MySQL.",
+      outcome: "Live at baiko.id — 1,000+ orders per month.",
+      imageUrl: "/projects/baiko.webp",
+      imageAlt: "Baiko online grocery storefront with product categories and promotions",
+      projectUrl: "https://baiko.id",
+      status: "Live",
+      role: "Full-stack development",
+      technologies: [
+        "Next.js",
+        "React",
+        "Shadcn UI",
+        "Tailwind CSS",
+        "Laravel",
+        "MySQL",
+        "REST API",
+      ],
+      scope: ["E-commerce", "REST API", "Full-stack"],
+    },
+    {
+      title: "Sardine Seminyak",
+      tagline: "Image-heavy restaurant site built for speed",
+      problem:
+        "Sardine needed an image-heavy site for menus, events, and private dining that still loaded fast on mobile.",
+      solution:
+        "Built a Nuxt front end with a Drizzle-backed content layer and Amazon S3 media, using responsive images throughout.",
+      outcome: "Live at sardineseminyak.com — Lighthouse performance 95/100 on desktop.",
+      imageUrl: "/projects/sardine-seminyak.webp",
+      imageAlt: "Sardine Seminyak restaurant homepage with a booking call to action",
+      projectUrl: "https://www.sardineseminyak.com",
+      status: "Live",
+      role: "Full-stack development",
+      technologies: ["Nuxt", "Tailwind CSS", "Drizzle ORM", "Amazon S3"],
+      scope: ["Frontend", "Content layer", "Performance"],
+    },
+    {
+      title: "Sopan Sumba",
+      tagline: "Low-maintenance site for a Sumba-based nonprofit",
+      problem:
+        "A small nonprofit needed an affordable, low-maintenance site to publish programmes and activity updates.",
+      solution:
+        "Built a Nuxt/Nitro site with SQLite and Drizzle ORM, deployed on a low-cost stack the team can maintain.",
+      outcome:
+        "Live at sopan-sumba.or.id — runs on a low-cost Nuxt/Nitro stack the team maintains without a developer.",
+      imageUrl: "/projects/sopan-sumba.webp",
+      imageAlt: "Sopan Sumba nonprofit homepage introducing the organisation",
+      projectUrl: "https://sopan-sumba.or.id",
+      status: "Live",
+      role: "Full-stack development",
+      technologies: ["Nuxt", "Nitro", "SQLite", "Drizzle ORM", "Tailwind CSS"],
+      scope: ["Nonprofit", "Lightweight CMS", "Deployment"],
     },
   ]);
 

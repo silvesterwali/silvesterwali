@@ -1,148 +1,134 @@
-<script setup>
+<script setup lang="ts">
+const { email, phone, linkedin, github } = useContact();
+const { items: services } = useOffers();
+
+const siteUrl = "https://silvesterwali.my.id";
+const title = "Full-Stack Developer — TypeScript & PHP";
+const description =
+  "Full-stack developer with 7+ years building production apps in TypeScript (Nuxt, Vue, React/Next.js) and PHP/Laravel. Open to remote, hybrid, or relocation.";
+const keywords =
+  "Silvester Wali, full-stack developer, frontend developer, backend developer Laravel, Nuxt developer, Vue developer, React developer, Next.js, PHP, Laravel, TypeScript, PostgreSQL, MySQL, MongoDB, remote developer, worldwide";
+
+const emailLink = computed(
+  () => `mailto:${email.value}?subject=${encodeURIComponent("Full-stack role — let's talk")}`,
+);
+
+const navItems = [
+  { label: "About", to: "#about" },
+  { label: "Projects", to: "#projects" },
+  { label: "Experience", to: "#experience" },
+  { label: "Services", to: "#services" },
+  { label: "Contact", to: "#contact" },
+];
+
 useHead({
   meta: [
     { name: "viewport", content: "width=device-width, initial-scale=1" },
     { name: "author", content: "Silvester Wali" },
     { name: "theme-color", content: "#0f172a" },
+    { name: "keywords", content: keywords },
   ],
   link: [
-    { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-    { rel: "icon", href: "/sw-logo.svg", sizes: "16x16", type: "image/svg+xml" },
-    { rel: "icon", href: "/sw-logo.svg", sizes: "32x32", type: "image/svg+xml" },
-    { rel: "apple-touch-icon", href: "/sw-logo.svg" },
+    { rel: "icon", href: "/favicon.ico", sizes: "any" },
+    { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+    { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     { rel: "manifest", href: "/site.webmanifest" },
+    {
+      rel: "preload",
+      as: "image",
+      href: "/hero/silvester-wali-800.webp",
+      imagesrcset:
+        "/hero/silvester-wali-600.webp 600w, /hero/silvester-wali-800.webp 800w, /hero/silvester-wali.webp 1200w",
+      imagesizes: "(max-width: 1024px) 90vw, 480px",
+      fetchpriority: "high",
+    },
   ],
   htmlAttrs: {
     lang: "en",
   },
 });
 
-const siteUrl = "https://silvesterwali.my.id";
-const title = "Freelance Web Developer Bali, Indonesia";
-const description =
-  "Full Stack Web Developer with 6+ years of experience crafting efficient, scalable, and custom web applications. Specializing in Vue.js, Nuxt.js, React, PHP, and Laravel. Based in Jimbaran, Bali serving clients across Indonesia including Bali, Jakarta, Surabaya, and Nusa Dua.";
-const keywords =
-  "Silvester Wali, Freelance Web Developer Bali, Full Stack Developer Indonesia, Web Developer Jimbaran, Web Developer Nusa Dua, JavaScript Developer, TypeScript Developer, Vue.js Developer Bali, Nuxt.js Developer, React Developer, PHP Developer, Laravel Developer, PostgreSQL, MongoDB, RESTful APIs, GraphQL, Tailwind CSS, Web Applications, Remote Developer, Indonesia, Bali, Jimbaran, Nusa Dua, Seminyak, Canggu, Ubud, Jakarta, Surabaya, Freelance Developer Indonesia, E-commerce Developer, Hotel Booking Developer, Tourism Website Developer";
-
 useSeoMeta({
   title,
   description,
-  keywords,
   author: "Silvester Wali",
   ogType: "website",
   ogSiteName: "Silvester Wali",
-  ogTitle: title,
+  ogTitle: "Silvester Wali — Full-Stack Developer",
   ogDescription: description,
-  ogUrl: siteUrl,
   ogLocale: "en_US",
-  ogLogo: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJZ7fynTWLxoeDYVtBpwWXE1MTnKyd37mbzJjR",
-  ogImage: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJaAf8GYdFKgouc9408sICOtlX5jf1NBTzLarQ",
+  ogImage: `${siteUrl}/og/og-image.jpg`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: "Silvester Wali - Full Stack Web Developer Bali",
-  twitterTitle: title,
+  ogImageAlt: "Silvester Wali — full-stack developer",
+  twitterTitle: "Silvester Wali — Full-Stack Developer",
   twitterDescription: description,
-  twitterImage: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJaAf8GYdFKgouc9408sISOtlX5jf1NBTzLarQ",
-  twitterImageAlt: "Silvester Wali - Full Stack Web Developer Bali",
+  twitterImage: `${siteUrl}/og/og-image.jpg`,
+  twitterImageAlt: "Silvester Wali — full-stack developer",
   twitterCard: "summary_large_image",
   twitterSite: "@silvesterwali",
   twitterCreator: "@silvesterwali",
-  geoRegion: "ID-BA",
-  geoPlaceName: "Bali, Indonesia",
-  geoPosition: "-8.3405;115.0920",
+  robots: "index, follow, max-image-preview:large",
 });
 
 definePerson({
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Silvester Wali",
-  jobTitle: "Freelance Web Developer",
-  url: "https://silvesterwali.my.id", // Replace with your actual site URL
-  image: "https://dsil7wenhp.ufs.sh/f/kPPdywK0FxLJaAf8GYdFKgouc9408sICOtlX5jf1NBTzLarQ",
+  jobTitle: "Full-Stack Developer",
+  url: siteUrl,
+  image: `${siteUrl}/hero/silvester-wali.webp`,
   description:
-    "Passionate about crafting efficient, scalable, and custom web applications. Experienced in working with diverse technologies to deliver high-quality solutions.",
-  email: "silvesterlhwali123@gmail.com", // Replace with your real email
-  telephone: "+6281236698015", // Replace with your real phone (international format recommended)
+    "Full-stack developer with 7+ years building production web applications in TypeScript and PHP for hospitality, education, and retail clients. Open to remote, hybrid, or relocation.",
+  email: email.value,
+  telephone: phone.value,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Jln Taman Jimbaran XII, no.3", // Replace
-    addressLocality: "Jimbaran", // Replace
-    addressRegion: "Bali", // Replace (optional)
-    postalCode: "80361", // Replace
-    addressCountry: "ID", // e.g., "ID", "US", etc.
+    addressCountry: "ID",
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: -8.778981809425803,
-    longitude: 115.1922643434912,
+  worksFor: {
+    "@type": "Organization",
+    name: "K-Club Group",
+    url: "https://kclubgroup.com",
   },
   knowsAbout: [
     "JavaScript",
     "TypeScript",
-    "Vue.js",
-    "Nuxt.js",
+    "Vue",
+    "Nuxt",
     "React",
+    "Next.js",
     "Node.js",
-    "Express.js",
+    "Express",
     "PHP",
     "Laravel",
-    "MongoDB",
+    "Go",
     "PostgreSQL",
-    "RESTful APIs",
+    "MySQL",
+    "MongoDB",
+    "REST API",
     "GraphQL",
-    "HTML5",
-    "CSS3",
     "Tailwind CSS",
-    "Responsive Design",
-    "Web Applications",
-    "Software Development",
+    "Docker",
+    "Amazon S3",
+    "Amazon CloudFront",
+    "Nginx",
+    "Linux",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Web Development Services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Frontend Development",
-          description:
-            "Building responsive and user-friendly web interfaces using Vue.js and Nuxt.js.",
-        },
+    itemListElement: services.value.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.description,
       },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Backend Development",
-          description:
-            "Creating robust backend solutions with PHP and Laravel to power web applications.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Full-Stack Development",
-          description:
-            "Delivering end-to-end web applications by combining frontend and backend expertise.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Freelance Web Development",
-          description:
-            "Offering custom web development services tailored to client needs on a freelance basis.",
-        },
-      },
-    ],
+    })),
   },
-  sameAs: [
-    "https://www.linkedin.com/in/silvester-wali-a54414177",
-    "https://github.com/silvesterwali",
-  ],
+  sameAs: [linkedin.value, github.value],
 });
 
 const currentYear = computed(() => new Date().getFullYear());
@@ -150,9 +136,20 @@ const currentYear = computed(() => new Date().getFullYear());
 
 <template>
   <UApp>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
     <UHeader class="print:hidden">
       <template #left>
-        <NuxtLink to="/" class="flex items-center gap-3 text-black dark:text-white">
+        <NuxtLink
+          to="/"
+          aria-label="Silvester Wali — home"
+          class="flex items-center gap-3 text-black dark:text-white"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="currentColor"
@@ -202,60 +199,142 @@ const currentYear = computed(() => new Date().getFullYear());
         </NuxtLink>
       </template>
 
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <UButton
+          v-for="item in navItems"
+          :key="item.to"
+          :to="item.to"
+          :label="item.label"
+          variant="ghost"
+          color="neutral"
+          size="sm"
+        />
+      </nav>
+
       <template #right>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1">
           <UButton
-            icon="i-simple-icons-linkedin"
-            variant="ghost"
+            :to="emailLink"
+            label="Hire me"
+            icon="i-lucide-mail"
             size="sm"
-            aria-label="linkedin-link"
-            href="https://www.linkedin.com/in/silvester-wali-a54414177"
-            target="_blank"
-            aria-describedby="linkedin link"
+            color="primary"
+            class="hidden sm:inline-flex"
           />
 
           <UButton
+            :to="linkedin"
+            icon="i-simple-icons-linkedin"
+            variant="ghost"
+            color="neutral"
+            size="sm"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Silvester Wali's LinkedIn profile (opens in a new tab)"
+            class="hidden md:inline-flex"
+          />
+
+          <UButton
+            :to="github"
             icon="i-simple-icons-github"
             variant="ghost"
+            color="neutral"
             size="sm"
-            aria-label="github-link"
-            href="https://github.com/silvesterwali"
             target="_blank"
-            aria-describedby="github link"
+            rel="noopener noreferrer"
+            aria-label="Open Silvester Wali's GitHub profile (opens in a new tab)"
+            class="hidden md:inline-flex"
           />
 
           <UButton
             to="/print-resume"
-            icon="i-heroicons-solid-printer"
+            icon="i-lucide-file-text"
             variant="ghost"
+            color="neutral"
             size="sm"
-            aria-label="print-resume"
-            aria-describedby="print resume"
+            aria-label="Open résumé"
+            class="hidden md:inline-flex"
           />
 
           <UColorModeButton />
         </div>
       </template>
+
+      <template #body>
+        <nav class="flex flex-col gap-1" aria-label="Mobile">
+          <UButton
+            v-for="item in navItems"
+            :key="item.to"
+            :to="item.to"
+            :label="item.label"
+            variant="ghost"
+            color="neutral"
+            size="lg"
+            block
+            class="justify-start"
+          />
+          <UButton
+            :to="emailLink"
+            label="Hire me"
+            icon="i-lucide-mail"
+            color="primary"
+            size="lg"
+            block
+            class="mt-2"
+          />
+        </nav>
+      </template>
     </UHeader>
 
-    <UMain>
+    <UMain id="main">
       <NuxtPage />
     </UMain>
 
     <UFooter class="print:hidden">
       <template #left>
-        <p class="text-sm text-muted">Built with Nuxt • © {{ currentYear }} Silvester Wali</p>
+        <div>
+          <p class="text-sm text-muted">
+            © {{ currentYear }} Silvester Wali · Full-stack developer · Remote / relocation
+          </p>
+          <p class="mt-1 inline-flex items-center gap-2 text-xs text-muted">
+            <span class="size-1.5 rounded-full bg-green-500" aria-hidden="true" />
+            Available for full-time &amp; contract roles
+          </p>
+        </div>
       </template>
 
       <template #right>
-        <UButton
-          to="https://github.com/silvesterwali"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-          color="neutral"
-          variant="ghost"
-        />
+        <div class="flex flex-wrap items-center gap-2">
+          <UButton :to="emailLink" label="Hire me" icon="i-lucide-mail" size="sm" color="primary" />
+          <UButton
+            :to="linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            icon="i-simple-icons-linkedin"
+            aria-label="Open Silvester Wali's LinkedIn profile (opens in a new tab)"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+          />
+          <UButton
+            :to="github"
+            target="_blank"
+            rel="noopener noreferrer"
+            icon="i-simple-icons-github"
+            aria-label="Open Silvester Wali's GitHub profile (opens in a new tab)"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+          />
+          <UButton
+            to="/print-resume"
+            icon="i-lucide-file-text"
+            aria-label="Open résumé"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+          />
+        </div>
       </template>
     </UFooter>
   </UApp>

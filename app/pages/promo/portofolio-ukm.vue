@@ -198,7 +198,7 @@
               <ul class="space-y-2 text-gray-700">
                 <li class="flex items-center gap-2">
                   <span class="text-primary">•</span>
-                  <span>Vue.js / Nuxt.js</span>
+                  <span>Vue / Nuxt</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="text-primary">•</span>
